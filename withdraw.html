@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Withdraw</title>
+  <style>
+    body{
+      margin:0;
+      background:white;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      height:100vh;
+      font-family:serif;
+    }
+
+    .message{
+      text-align: center;  
+      opacity: 0;
+      animation: fadeIn 3s ease forwards;
+      font-size: 20px;
+      line-height: 1.6;
+    }
+
+    .message div:last-child {
+  font-size: 18px;
+  margin-top: 12px;
+  opacity: 0.8;
+}
+
+    @keyframes fadeIn{
+      to { opacity:1; }
+    }
+  </style>
+</head>
+<body>
+  <div class="message">
+    <div>There is no back button in life.</div>
+    <div>All your choices are your responsibility.</div>
+  </div>
+</body>
+</html>

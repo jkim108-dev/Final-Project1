@@ -1,0 +1,138 @@
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  background: white;
+  font-family: serif;
+  overflow-x: hidden;
+}
+
+.bg {
+  position: fixed;
+  inset: 0;
+  background-image: url("MainImage.jpg"); 
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  filter: grayscale(100%);
+  opacity: 0.15;      
+
+  z-index: 0;
+}
+.menu {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  padding: 20px 40px;
+  box-sizing: border-box;
+  z-index: 10;
+}
+
+.menu a {
+  text-align: center;
+  text-decoration: none;
+  font-family: serif;
+  font-size: 16px;
+  letter-spacing: 0.5px;
+  color: black;
+  opacity: 0.7;
+  padding: 10px 0;
+  border: 1px solid rgba(0, 0, 0, 0.3);
+  background: rgba(255, 255, 255, 0.06);
+  transition: opacity 0.2s ease,
+     background 0.2s ease,
+     border 0.2s ease;
+}
+
+.menu a:hover {
+  opacity: 1;
+  background: rgba(255, 255, 255, 0.18);
+  border-color: rgba(0, 0, 0, 0.6);
+}
+
+body {
+  min-height: 200vh;
+}
+
+#container {
+  position: relative;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+#fixedText {
+  margin-top: 140px;
+  font-size: 28px;
+  font-weight: bold;
+  opacity: 0.9;
+}
+
+#currentLine{
+  margin-top: 60px;
+  width: 60%;
+  max-width: 720px;
+  min-height: 32px;
+  font-size: 22px;
+  line-height: 1.6;
+  opacity: .95;
+}
+
+#stack{
+  margin-top: 500px;
+  width: 60%;
+  max-width: 720px;
+  display: flex;
+  flex-direction: column-reverse; 
+}
+
+.line{
+  font-size: 18px;
+  line-height: 1.6;
+  margin-top: -5%;             
+  transform-origin: top;
+  opacity: .6;
+  transition:
+    transform 900ms cubic-bezier(.22,.61,.36,1),
+    opacity 900ms ease;
+}
+
+
+.line.enter{
+  transform: translateY(-120px) scaleY(1);
+  opacity: .9;
+}
+.line.enter.settle{
+  transform: translateY(0) scaleY(.9);
+  opacity: .5;
+}
+
+#sedimentBg{
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+
+  font-family: serif;
+  font-size: 18px;
+  line-height: 1.6;
+  color: rgba(0,0,0,0.08);
+
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+
+  padding: 120px;
+  opacity: 0;
+  transition: opacity 1.2s ease;
+}
+
+.bg-word{
+  white-space: nowrap;
+  transform: scaleY(0.9);
+}
